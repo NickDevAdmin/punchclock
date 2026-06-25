@@ -1,8 +1,15 @@
 package ch.axa.punchclock.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 public class User {
 
@@ -10,17 +17,15 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String forename;
-    private String surname;
+    @NotBlank
+    @Size(min = 3, max = 50)
+    private String firstName;
 
-    @Column(unique = true, nullable = false)
+    @NotBlank
+    @Size(min = 3, max = 50)
+    private String lastName;
+
+    @Email
+    @NotBlank
     private String email;
-
-    @Column(nullable = false)
-    private String password;
-
-    @OneToMany(mappedBy = "user")
-    private List<Entry> entries;
-
-    // Getter & Setter
 }

@@ -1,8 +1,12 @@
 package ch.axa.punchclock.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 public class Tag {
 
@@ -15,6 +19,4 @@ public class Tag {
 
     @ManyToMany(mappedBy = "tags")
     private List<Entry> entries;
-
-    // Getter & Setter
 }

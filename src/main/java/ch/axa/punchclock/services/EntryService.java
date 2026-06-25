@@ -3,32 +3,41 @@ package ch.axa.punchclock.services;
 import ch.axa.punchclock.entities.Entry;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class EntryService {
 
     @PersistenceContext
     private EntityManager em;
 
-    public void create(Entry entry) {
-        this.em.persist(entry);
+    @Transactional
+    public Entry create(Entry entry) {
+        em.persist(entry);
+        return entry;
     }
 
-    public Entry read(int id) {
-        return this.em.find(Entry.class, id);
+    public Entry read(long id) {
+        return em.find(Entry.class, id);
     }
 
     public List<Entry> readAll() {
-        return this.em.createQuery("SELECT e FROM Entry e", Entry.class)
+        return em.createQuery("SELECT e FROM Entry e", Entry.class)
                 .getResultList();
     }
 
     public void update(Entry entry) {
-        this.em.merge(entry);
+        em.merge(entry);
     }
 
-    public void delete(Entry entry) {
-        this.em.remove(entry);
+    @Transactional
+    public void delete(long id) {
+        Entry entry = em.find(Entry.class, id);
+        if (entry != null) {
+            em.remove(entry);
+        }
     }
 }
